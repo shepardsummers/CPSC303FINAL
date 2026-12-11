@@ -1,0 +1,82 @@
+[2026-12-08 12:55:10] === Simulated attack on 10.0.2.3 started ===
+[2026-12-08 12:55:10] --- Step 1: port scan ---
+[2026-12-08 12:55:10] port 21: OPEN
+[2026-12-08 12:55:10] port 22: OPEN
+[2026-12-08 12:55:10] port 23: OPEN
+[2026-12-08 12:55:10] port 25: OPEN
+[2026-12-08 12:55:10] port 80: closed
+[2026-12-08 12:55:10] port 443: closed
+[2026-12-08 12:55:10] port 2222: OPEN
+[2026-12-08 12:55:10] port 3306: OPEN
+[2026-12-08 12:55:10] port 5900: OPEN
+[2026-12-08 12:55:10] port 8080: OPEN
+[2026-12-08 12:55:10] --- Step 2: connecting to decoy ports ---
+[2026-12-08 12:55:10] port 21 banner: b'220 (vsFTPd 3.0.3)\r\n'
+[2026-12-08 12:55:10] port 23 banner: b"\xff\xfd\x18\xff\xfd \xff\xfd#\xff\xfd'"
+[2026-12-08 12:55:10] port 25 banner: b'220 mail.example.local ESMTP Postfix\r\n'
+[2026-12-08 12:55:10] port 3306 banner: b'5.7.33-0ubuntu0.18.04.1\r\n'
+[2026-12-08 12:55:10] port 5900 banner: b'RFB 003.008\n'
+[2026-12-08 12:55:10] --- Step 3: SSH password guessing ---
+[2026-12-08 12:55:10] SSH login worked: root/toor
+[2026-12-08 12:55:10]   ran 'whoami' -> root
+[2026-12-08 12:55:10] SSH login failed root/toor: SSH session not active
+[2026-12-08 12:55:10] SSH login worked: admin/admin
+[2026-12-08 12:55:10]   ran 'whoami' -> root
+[2026-12-08 12:55:10] SSH login failed admin/admin: 
+[2026-12-08 12:55:10] SSH login worked: root/123456
+[2026-12-08 12:55:10]   ran 'whoami' -> root
+[2026-12-08 12:55:10] SSH login failed root/123456: SSH session not active
+[2026-12-08 12:55:11] SSH login worked: pi/raspberry
+[2026-12-08 12:55:11]   ran 'whoami' -> root
+[2026-12-08 12:55:11] SSH login failed pi/raspberry: SSH session not active
+[2026-12-08 12:55:11] --- Step 4: website probing and login guessing ---
+[2026-12-08 12:55:11] GET / -> HTTP 200
+[2026-12-08 12:55:11] GET /admin -> HTTP 200
+[2026-12-08 12:55:11] GET /phpmyadmin -> HTTP 200
+[2026-12-08 12:55:11] GET /.env -> HTTP 200
+[2026-12-08 12:55:11] POST login admin/admin -> HTTP 200
+[2026-12-08 12:55:11] POST login admin/password -> HTTP 200
+[2026-12-08 12:55:11] POST login root/letmein -> HTTP 200
+[2026-12-08 12:55:11] POST login ' OR '1'='1/x -> HTTP 200
+[2026-12-08 12:55:11] === Simulated attack finished ===
+[2026-12-08 14:13:43] === Simulated attack on 10.0.2.3 started ===
+[2026-12-08 14:13:43] --- Step 1: port scan ---
+[2026-12-08 14:13:43] port 21: OPEN
+[2026-12-08 14:13:43] port 22: OPEN
+[2026-12-08 14:13:43] port 23: OPEN
+[2026-12-08 14:13:43] port 25: OPEN
+[2026-12-08 14:13:43] port 80: closed
+[2026-12-08 14:13:43] port 443: closed
+[2026-12-08 14:13:43] port 2222: OPEN
+[2026-12-08 14:13:43] port 3306: OPEN
+[2026-12-08 14:13:43] port 5900: OPEN
+[2026-12-08 14:13:43] port 8080: OPEN
+[2026-12-08 14:13:43] --- Step 2: connecting to decoy ports ---
+[2026-12-08 14:13:43] port 21 banner: b'220 (vsFTPd 3.0.3)\r\n'
+[2026-12-08 14:13:43] port 23 banner: b"\xff\xfd\x18\xff\xfd \xff\xfd#\xff\xfd'"
+[2026-12-08 14:13:43] port 25 banner: b'220 mail.example.local ESMTP Postfix\r\n'
+[2026-12-08 14:13:43] port 3306 banner: b'5.7.33-0ubuntu0.18.04.1\r\n'
+[2026-12-08 14:13:43] port 5900 banner: b'RFB 003.008\n'
+[2026-12-08 14:13:43] --- Step 3: SSH password guessing ---
+[2026-12-08 14:13:43] SSH login worked: root/toor
+[2026-12-08 14:13:43]   ran 'whoami' -> root
+[2026-12-08 14:13:43] SSH login failed root/toor: SSH session not active
+[2026-12-08 14:13:43] SSH login worked: admin/admin
+[2026-12-08 14:13:43]   ran 'whoami' -> root
+[2026-12-08 14:13:43] SSH login failed admin/admin: SSH session not active
+[2026-12-08 14:13:43] SSH login worked: root/123456
+[2026-12-08 14:13:43]   ran 'whoami' -> root
+[2026-12-08 14:13:43] SSH login failed root/123456: SSH session not active
+[2026-12-08 14:13:43] SSH login worked: pi/raspberry
+[2026-12-08 14:13:43]   ran 'whoami' -> root
+[2026-12-08 14:13:43] SSH login failed pi/raspberry: 
+[2026-12-08 14:13:43] --- Step 4: website probing and login guessing ---
+[2026-12-08 14:13:43] GET / -> HTTP 200
+[2026-12-08 14:13:43] GET /admin -> HTTP 200
+[2026-12-08 14:13:43] GET /phpmyadmin -> HTTP 200
+[2026-12-08 14:13:43] GET /.env -> HTTP 200
+[2026-12-08 14:13:43] POST login admin/admin -> HTTP 200
+[2026-12-08 14:13:43] POST login admin/password -> HTTP 200
+[2026-12-08 14:13:43] POST login root/letmein -> HTTP 200
+[2026-12-08 14:13:43] POST login ' OR '1'='1/x -> HTTP 200
+[2026-12-08 14:13:43] === Simulated attack finished ===
